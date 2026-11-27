@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Эйтин · фембой-магазин</title>
+  <title>Эйтин · фембой-бутик</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <style>
     /* ---------- БАЗА ---------- */
     * {
@@ -17,24 +17,56 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: #fdf7fb;
-      color: #2d1b2e;
+      color: #f5e6f0;
       line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
+      /* ЧЁРНО-ПАСТЕЛЬНО-РОЗОВЫЙ ФОН В ТОНКУЮ ПОЛОСОЧКУ (как чулки) */
+      background-color: #0a0609;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 170, 210, 0.10) 0px,
+          rgba(255, 170, 210, 0.10) 2px,
+          transparent 2px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 170, 210, 0.06) 0px,
+          rgba(255, 170, 210, 0.06) 1px,
+          transparent 1px,
+          transparent 22px
+        );
+      background-attachment: fixed;
+      position: relative;
     }
 
-    /* ---------- ШАПКА МАГАЗИНА ---------- */
+    /* лёгкое свечение по краям */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 140, 190, 0.10) 0%, transparent 50%),
+                  radial-gradient(circle at 0% 100%, rgba(255, 120, 180, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 100% 100%, rgba(200, 100, 220, 0.08) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---------- ШАПКА ---------- */
     .shop-header {
       width: 100%;
-      background: #ffffff;
-      border-bottom: 1px solid #f0e2ec;
+      background: rgba(18, 11, 17, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 150, 200, 0.25);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 12px rgba(190, 120, 170, 0.08);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 160, 210, 0.15) inset;
     }
 
     .header-inner {
@@ -49,24 +81,27 @@
 
     .logo {
       font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #b3447e;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #ffb6d9;
       text-decoration: none;
       display: flex;
       align-items: center;
       gap: 0.4rem;
       white-space: nowrap;
+      text-shadow: 0 0 18px rgba(255, 130, 190, 0.6);
     }
 
     .logo span {
-      background: #fce4f0;
-      color: #b3447e;
+      background: rgba(255, 150, 200, 0.15);
+      color: #ffcbe6;
       font-size: 0.7rem;
       font-weight: 700;
       padding: 0.15rem 0.5rem;
       border-radius: 100px;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(255, 160, 210, 0.35);
     }
 
     .nav-links {
@@ -74,7 +109,7 @@
       gap: 1.8rem;
       font-size: 0.95rem;
       font-weight: 500;
-      color: #5a3b52;
+      color: #d9b8cd;
       list-style: none;
       flex-wrap: wrap;
     }
@@ -84,12 +119,13 @@
       color: inherit;
       padding: 0.3rem 0;
       border-bottom: 2px solid transparent;
-      transition: border-color 0.15s, color 0.15s;
+      transition: border-color 0.15s, color 0.15s, text-shadow 0.15s;
     }
 
     .nav-links a:hover {
-      border-bottom-color: #d684b8;
-      color: #b3447e;
+      border-bottom-color: #ff8cc6;
+      color: #ffb6d9;
+      text-shadow: 0 0 12px rgba(255, 120, 190, 0.7);
     }
 
     .header-actions {
@@ -100,211 +136,275 @@
     }
 
     .cart-btn {
-      background: #fce4f0;
-      border: none;
+      background: rgba(255, 150, 200, 0.12);
+      border: 1px solid rgba(255, 160, 210, 0.35);
       border-radius: 100px;
       padding: 0.5rem 1.2rem;
       font-weight: 600;
-      color: #b3447e;
+      color: #ffcbe6;
       font-size: 0.9rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, box-shadow 0.15s;
       font-family: inherit;
     }
 
     .cart-btn:hover {
-      background: #f9d3e8;
+      background: rgba(255, 150, 200, 0.22);
+      box-shadow: 0 0 18px rgba(255, 130, 190, 0.35);
     }
 
     .cart-btn .count {
-      background: #b3447e;
-      color: white;
+      background: #ff8cc6;
+      color: #1a0a15;
       border-radius: 100px;
       padding: 0.05rem 0.6rem;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    /* ---------- БАННЕР / HERO МАГАЗИНА ---------- */
+    /* ---------- ГЕРОЙ ---------- */
     .shop-hero {
       width: 100%;
       max-width: 1200px;
-      margin: 1.5rem auto 2rem;
+      margin: 1.8rem auto 2.2rem;
       padding: 0 2rem;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-banner {
-      background: linear-gradient(105deg, #fce4f0 0%, #f7d9ec 55%, #eed5f5 100%);
+      background: linear-gradient(115deg, rgba(35, 15, 30, 0.9) 0%, rgba(50, 20, 42, 0.88) 50%, rgba(40, 18, 48, 0.9) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 1.5rem;
-      padding: 2.8rem 3rem;
+      padding: 3rem 3rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 2rem;
       flex-wrap: wrap;
-      border: 1px solid #f3d1e6;
-      box-shadow: 0 8px 24px rgba(211, 150, 190, 0.12);
+      border: 1px solid rgba(255, 150, 200, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 120, 180, 0.12) inset;
       position: relative;
       overflow: hidden;
+    }
+
+    /* декоративная полосочка в углу */
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ff8cc6 0px,
+        #ff8cc6 12px,
+        transparent 12px,
+        transparent 24px
+      );
+      opacity: 0.7;
     }
 
     .hero-banner::after {
       content: '🎀';
       position: absolute;
-      right: -10px;
-      bottom: -30px;
-      font-size: 10rem;
-      opacity: 0.12;
+      right: -20px;
+      bottom: -40px;
+      font-size: 12rem;
+      opacity: 0.08;
       transform: rotate(15deg);
       pointer-events: none;
+      filter: drop-shadow(0 0 30px #ff8cc6);
     }
 
     .hero-text h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: #3d203a;
-      margin-bottom: 0.6rem;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #fff0f8;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 0 30px rgba(255, 120, 190, 0.45);
     }
 
     .hero-text h1 em {
       font-style: normal;
-      color: #b3447e;
+      color: #ffb6d9;
+      text-shadow: 0 0 25px rgba(255, 130, 190, 0.9);
     }
 
     .hero-text p {
-      font-size: 1.1rem;
-      color: #5a3b52;
-      max-width: 480px;
-      margin-bottom: 1.5rem;
+      font-size: 1.15rem;
+      color: #d9b8cd;
+      max-width: 520px;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
     }
 
     .hero-cta {
-      background: #b3447e;
-      color: white;
+      background: linear-gradient(135deg, #ffb6d9, #ff8cc6);
+      color: #1a0a15;
       border: none;
       border-radius: 100px;
-      padding: 0.85rem 2.2rem;
-      font-weight: 700;
+      padding: 0.9rem 2.4rem;
+      font-weight: 800;
       font-size: 1rem;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(179, 68, 126, 0.3);
-      transition: background 0.15s, transform 0.1s;
+      box-shadow: 0 8px 24px rgba(255, 120, 190, 0.35), 0 0 0 1px rgba(255, 220, 240, 0.5) inset;
+      transition: transform 0.12s, box-shadow 0.15s;
       font-family: inherit;
+      letter-spacing: 0.02em;
     }
 
     .hero-cta:hover {
-      background: #9e3670;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 120, 190, 0.55), 0 0 0 2px rgba(255, 220, 240, 0.7) inset;
     }
 
     .hero-cta:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    /* ---------- СЕТКА ТОВАРОВ ---------- */
+    /* ---------- КАТАЛОГ ---------- */
     .shop-catalog {
       width: 100%;
       max-width: 1200px;
-      margin: 0 auto 3rem;
+      margin: 0 auto 2.8rem;
       padding: 0 2rem;
+      position: relative;
+      z-index: 1;
     }
 
     .section-title {
       font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #3d203a;
-      margin-bottom: 1.2rem;
+      color: #fff0f8;
+      margin-bottom: 1.4rem;
       display: flex;
       align-items: baseline;
-      gap: 0.6rem;
+      gap: 0.7rem;
+      text-shadow: 0 0 20px rgba(255, 120, 190, 0.35);
     }
 
     .section-title span {
       font-size: 0.85rem;
       font-weight: 500;
-      color: #a67b97;
+      color: #b08aa0;
       letter-spacing: 0;
+      text-shadow: none;
     }
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 1.5rem;
     }
 
     /* карточка товара */
     .product-card {
-      background: #ffffff;
-      border: 1px solid #f0e2ec;
+      background: rgba(22, 13, 21, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 150, 200, 0.22);
       border-radius: 1rem;
       overflow: hidden;
-      transition: box-shadow 0.2s, transform 0.2s;
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 6px rgba(190, 120, 170, 0.04);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
       cursor: pointer;
+      position: relative;
     }
 
     .product-card:hover {
-      box-shadow: 0 12px 24px rgba(179, 68, 126, 0.12);
-      transform: translateY(-4px);
-      border-color: #eac8dd;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 130, 190, 0.18);
+      transform: translateY(-5px);
+      border-color: rgba(255, 160, 210, 0.5);
     }
 
     .product-image {
       aspect-ratio: 1 / 1;
-      background: #faf0f7;
+      background: linear-gradient(145deg, rgba(40, 18, 35, 0.95), rgba(28, 14, 26, 0.98));
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 4.5rem;
       position: relative;
-      border-bottom: 1px solid #f5e6ef;
+      border-bottom: 1px solid rgba(255, 150, 200, 0.15);
+      filter: drop-shadow(0 0 20px rgba(255, 130, 190, 0.25));
+    }
+
+    /* полосочка как на чулках */
+    .product-image::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 150, 200, 0.5) 0px,
+        rgba(255, 150, 200, 0.5) 6px,
+        transparent 6px,
+        transparent 14px
+      );
+      opacity: 0.6;
     }
 
     .product-image .badge {
       position: absolute;
-      top: 0.7rem;
-      left: 0.7rem;
-      background: #b3447e;
-      color: white;
+      top: 0.9rem;
+      left: 0.9rem;
+      background: #ff8cc6;
+      color: #1a0a15;
       font-size: 0.65rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
+      font-weight: 800;
+      padding: 0.22rem 0.7rem;
       border-radius: 100px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
+      box-shadow: 0 0 16px rgba(255, 130, 190, 0.5);
+      z-index: 2;
     }
 
     .product-image .badge.sale {
-      background: #2d1b2e;
+      background: #ffb6d9;
+      color: #1a0a15;
+    }
+
+    .product-image .badge.new {
+      background: #c77dff;
+      color: #fff0f8;
     }
 
     .product-info {
-      padding: 1rem 1rem 1.2rem;
+      padding: 1rem 1.1rem 1.3rem;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
     .product-info h3 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: #2d1b2e;
-      margin-bottom: 0.3rem;
+      color: #fff0f8;
+      margin-bottom: 0.35rem;
       line-height: 1.3;
+      text-shadow: 0 0 12px rgba(255, 130, 190, 0.25);
     }
 
     .product-info .desc {
-      font-size: 0.82rem;
-      color: #7d5b70;
-      margin-bottom: 0.8rem;
-      line-height: 1.4;
+      font-size: 0.83rem;
+      color: #c2a3b6;
+      margin-bottom: 0.9rem;
+      line-height: 1.45;
       flex: 1;
     }
 
@@ -318,136 +418,174 @@
     .price {
       font-weight: 800;
       font-size: 1.15rem;
-      color: #3d203a;
+      color: #ffb6d9;
       letter-spacing: -0.02em;
+      text-shadow: 0 0 14px rgba(255, 130, 190, 0.4);
     }
 
     .price .old {
       font-weight: 400;
       font-size: 0.8rem;
-      color: #b392a7;
+      color: #8a6a7e;
       text-decoration: line-through;
-      margin-left: 0.4rem;
+      margin-left: 0.45rem;
+      text-shadow: none;
     }
 
     .add-btn {
-      background: #fce4f0;
-      border: none;
+      background: rgba(255, 150, 200, 0.15);
+      border: 1px solid rgba(255, 150, 200, 0.4);
       border-radius: 100px;
-      width: 2.2rem;
-      height: 2.2rem;
+      width: 2.3rem;
+      height: 2.3rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       font-weight: 600;
-      color: #b3447e;
+      color: #ffb6d9;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
       flex-shrink: 0;
       font-family: inherit;
+      line-height: 1;
     }
 
     .add-btn:hover {
-      background: #b3447e;
-      color: white;
+      background: #ff8cc6;
+      color: #1a0a15;
+      box-shadow: 0 0 20px rgba(255, 130, 190, 0.6);
     }
 
     /* ---------- ПРОМО-ПОЛОСА ---------- */
     .promo-strip {
       width: 100%;
       max-width: 1200px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 3rem;
       padding: 0 2rem;
+      position: relative;
+      z-index: 1;
     }
 
     .promo-inner {
-      background: #2d1b2e;
+      background: rgba(25, 14, 24, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 150, 200, 0.25);
       border-radius: 1.2rem;
-      padding: 1.6rem 2rem;
+      padding: 1.8rem 2.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
       flex-wrap: wrap;
-      color: #fce4f0;
+      color: #f5e6f0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-inner::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: repeating-linear-gradient(
+        0deg,
+        #ff8cc6 0px,
+        #ff8cc6 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      opacity: 0.8;
     }
 
     .promo-inner p {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 500;
+      padding-left: 0.6rem;
     }
 
     .promo-inner p strong {
-      font-weight: 800;
-      color: #ffb2dc;
+      font-weight: 900;
+      color: #ffb6d9;
+      text-shadow: 0 0 16px rgba(255, 130, 190, 0.5);
     }
 
     .promo-inner button {
-      background: #ffb2dc;
-      color: #2d1b2e;
-      border: none;
+      background: rgba(255, 150, 200, 0.15);
+      color: #ffcbe6;
+      border: 1px solid rgba(255, 160, 210, 0.4);
       border-radius: 100px;
-      padding: 0.6rem 1.6rem;
+      padding: 0.65rem 1.7rem;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, box-shadow 0.15s;
       font-family: inherit;
     }
 
     .promo-inner button:hover {
-      background: #ffcbe6;
+      background: rgba(255, 150, 200, 0.3);
+      box-shadow: 0 0 20px rgba(255, 130, 190, 0.4);
     }
 
     /* ---------- ПОДВАЛ ---------- */
     .shop-footer {
       width: 100%;
-      background: #ffffff;
-      border-top: 1px solid #f0e2ec;
+      background: rgba(14, 8, 13, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 150, 200, 0.2);
       margin-top: auto;
+      position: relative;
+      z-index: 1;
     }
 
     .footer-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 2rem 2rem 1.5rem;
+      padding: 2.4rem 2rem 1.8rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 2rem;
+      gap: 2.5rem;
       justify-content: space-between;
       font-size: 0.9rem;
-      color: #5a3b52;
+      color: #c2a3b6;
     }
 
     .footer-col h4 {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #a67b97;
-      margin-bottom: 0.8rem;
-      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #ffb6d9;
+      margin-bottom: 0.9rem;
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(255, 130, 190, 0.3);
     }
 
     .footer-col a {
       display: block;
-      color: #5a3b52;
+      color: #a886a0;
       text-decoration: none;
-      margin-bottom: 0.45rem;
-      transition: color 0.15s;
+      margin-bottom: 0.5rem;
+      transition: color 0.15s, text-shadow 0.15s;
     }
 
     .footer-col a:hover {
-      color: #b3447e;
+      color: #ffb6d9;
+      text-shadow: 0 0 12px rgba(255, 130, 190, 0.5);
     }
 
     .footer-bottom {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 1.2rem 2rem;
-      border-top: 1px solid #f5e6ef;
+      padding: 1.3rem 2rem;
+      border-top: 1px solid rgba(255, 150, 200, 0.12);
       font-size: 0.8rem;
-      color: #a67b97;
+      color: #8a6a7e;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -455,28 +593,33 @@
     }
 
     .footer-bottom strong {
-      color: #b3447e;
+      color: #ffb6d9;
+      text-shadow: 0 0 12px rgba(255, 130, 190, 0.4);
     }
 
-    /* уведомление о добавлении в корзину */
+    /* ---------- ТОСТ ---------- */
     .toast {
       position: fixed;
       bottom: 2rem;
       left: 50%;
       transform: translateX(-50%) translateY(120%);
-      background: #2d1b2e;
-      color: #fce4f0;
-      padding: 0.9rem 2rem;
+      background: rgba(25, 14, 24, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffd9ec;
+      padding: 0.95rem 2.2rem;
       border-radius: 100px;
       font-weight: 600;
       font-size: 0.95rem;
-      box-shadow: 0 12px 30px rgba(45, 27, 46, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 120, 180, 0.25);
+      border: 1px solid rgba(255, 160, 210, 0.35);
       z-index: 1000;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
       pointer-events: none;
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -494,7 +637,7 @@
         font-size: 0.85rem;
       }
       .hero-banner {
-        padding: 1.8rem 1.5rem;
+        padding: 2rem 1.5rem;
       }
       .shop-hero,
       .shop-catalog,
@@ -509,6 +652,13 @@
       .header-actions .cart-btn span:not(.count) {
         display: none;
       }
+      .toast {
+        font-size: 0.85rem;
+        padding: 0.8rem 1.6rem;
+        white-space: normal;
+        text-align: center;
+        max-width: 90vw;
+      }
     }
   </style>
 </head>
@@ -517,12 +667,12 @@
   <!-- ШАПКА -->
   <header class="shop-header">
     <div class="header-inner">
-      <a href="#" class="logo">Эйтин <span>shop</span></a>
+      <a href="#" class="logo">Эйтин <span>femboy</span></a>
       <ul class="nav-links">
         <li><a href="#">Новинки</a></li>
-        <li><a href="#">Фембой-стиль</a></li>
+        <li><a href="#">Эстетика</a></li>
         <li><a href="#">Аксессуары</a></li>
-        <li><a href="#">Распродажа</a></li>
+        <li><a href="#">О бренде</a></li>
       </ul>
       <div class="header-actions">
         <button class="cart-btn" id="cartButton">
@@ -532,13 +682,13 @@
     </div>
   </header>
 
-  <!-- ГЕРОЙ-БАННЕР -->
+  <!-- ГЕРОЙ -->
   <section class="shop-hero">
     <div class="hero-banner">
       <div class="hero-text">
-        <h1>Всё для <em>Эйтин</em><br>и фембой-вайба</h1>
-        <p>Бантики, чулочки, платформы и глиттер. Коллекция, в которой каждый предмет пропитан эстетикой Эйтин.</p>
-        <button class="hero-cta" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'});">Смотреть коллекцию</button>
+        <h1>Эйтин — <em>фембой</em><br>и этим всё сказано</h1>
+        <p>Этот «магазин» ничего не продаёт. Он просто существует, чтобы напомнить: Эйтин — фембой. Бантики, чулочки в полосочку и пастельно-розовый вайб прилагаются.</p>
+        <button class="hero-cta" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'});">Убедиться</button>
       </div>
     </div>
   </section>
@@ -546,18 +696,16 @@
   <!-- КАТАЛОГ -->
   <section class="shop-catalog" id="catalog">
     <div class="section-title">
-      Хиты продаж <span>обновлено сегодня</span>
+      Экспонаты <span>не продаются · только для вайба</span>
     </div>
-    <div class="products-grid" id="productsGrid">
-      <!-- товары вставляются из JS, чтобы было удобно -->
-    </div>
+    <div class="products-grid" id="productsGrid"></div>
   </section>
 
   <!-- ПРОМО-ПОЛОСА -->
   <div class="promo-strip">
     <div class="promo-inner">
-      <p>🎀 <strong>Промокод AYTIN</strong> — скидка 15% на первый заказ. Только для своих.</p>
-      <button onclick="copyPromo()">Скопировать</button>
+      <p>🎀 <strong>Факт дня:</strong> Эйтин — фембой. Это не промокод, это просто правда.</p>
+      <button onclick="showToast('💖 Эйтин — фембой. Запомни.')">Подтвердить</button>
     </div>
   </div>
 
@@ -565,17 +713,17 @@
   <footer class="shop-footer">
     <div class="footer-inner">
       <div class="footer-col">
-        <h4>Магазин</h4>
+        <h4>Бутик</h4>
         <a href="#">О нас</a>
-        <a href="#">Доставка</a>
-        <a href="#">Возврат</a>
+        <a href="#">Философия</a>
+        <a href="#">Манифест</a>
         <a href="#">Контакты</a>
       </div>
       <div class="footer-col">
-        <h4>Помощь</h4>
-        <a href="#">Размеры</a>
-        <a href="#">Уход за вещами</a>
-        <a href="#">FAQ</a>
+        <h4>Эстетика</h4>
+        <a href="#">Бантики</a>
+        <a href="#">Полосочки</a>
+        <a href="#">Пастель</a>
       </div>
       <div class="footer-col">
         <h4>Соцсети</h4>
@@ -586,58 +734,58 @@
       <div class="footer-col">
         <h4>Эйтин</h4>
         <a href="#">О бренде</a>
-        <a href="#">Коллаборации</a>
         <a href="#">Фембой-гайд</a>
+        <a href="#">Вайб</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 <strong>Эйтин shop</strong>. Все права защищены.</span>
-      <span>Сделано с 💖 и большим количеством блёсток</span>
+      <span>© 2026 <strong>Эйтин femboy boutique</strong>. Ничего не продаём.</span>
+      <span>Сделано с 💖 и полосочками</span>
     </div>
   </footer>
 
-  <!-- Тост-уведомление -->
-  <div class="toast" id="toast">🎀 Добавлено в корзину</div>
+  <!-- ТОСТ -->
+  <div class="toast" id="toast">🎀</div>
 
   <script>
     (function() {
-      // ----- ДАННЫЕ ТОВАРОВ (фембой-тематика) -----
-      const products = [
+      // ----- "ТОВАРЫ" — на самом деле экспонаты, прославляющие Эйтин-фембоя -----
+      const items = [
         {
           id: 1,
           name: 'Бант «Эйтин»',
-          desc: 'Атласный бант с вышивкой. Розовый, пышный, идеальный.',
-          price: 1290,
-          oldPrice: 1590,
+          desc: 'Не продаётся. Просто доказательство, что бант — база фембой-эстетики.',
+          price: '—',
+          oldPrice: null,
           emoji: '🎀',
-          badge: 'хит',
+          badge: 'вайб',
           badgeClass: ''
         },
         {
           id: 2,
-          name: 'Чулки в глиттер',
-          desc: 'Полупрозрачные с блёстками. Для особых фембой-выходов.',
-          price: 990,
+          name: 'Чулки в полосочку',
+          desc: 'Точь-в-точь как фон этого сайта. Носить или любоваться — решай сам.',
+          price: '—',
           oldPrice: null,
           emoji: '🧦',
-          badge: 'new',
-          badgeClass: ''
+          badge: 'икона',
+          badgeClass: 'new'
         },
         {
           id: 3,
           name: 'Платформы «Кэнди»',
-          desc: 'Высокая подошва, розовые шнурки, сердечки на пятке.',
-          price: 4590,
-          oldPrice: 5590,
+          desc: 'Чем выше платформа — тем ближе к небу. И к фембой-нирване.',
+          price: '—',
+          oldPrice: null,
           emoji: '👠',
-          badge: 'sale',
+          badge: 'легенда',
           badgeClass: 'sale'
         },
         {
           id: 4,
           name: 'Ободок с ушками',
-          desc: 'Мягкие кошачьи ушки на ободке. Бонус: бантик в комплекте.',
-          price: 790,
+          desc: 'Кошачьи ушки + бантик. Формула идеального фембой-образа.',
+          price: '—',
           oldPrice: null,
           emoji: '🐱',
           badge: '',
@@ -646,18 +794,18 @@
         {
           id: 5,
           name: 'Кроп-топ «Розовый дым»',
-          desc: 'Мягкий, с кружевной отделкой. Подходит для любого гендера.',
-          price: 1890,
-          oldPrice: 2190,
+          desc: 'Мягкий, кружевной, внегендерный. Как и сам Эйтин.',
+          price: '—',
+          oldPrice: null,
           emoji: '👚',
-          badge: 'sale',
-          badgeClass: 'sale'
+          badge: 'must',
+          badgeClass: ''
         },
         {
           id: 6,
           name: 'Серьги-сердечки',
-          desc: 'Каскадные сердечки из акрила. Лёгкие и очень милые.',
-          price: 690,
+          desc: 'Каскад сердечек. Чтобы все видели: тут был фембой.',
+          price: '—',
           oldPrice: null,
           emoji: '💗',
           badge: '',
@@ -666,52 +814,45 @@
         {
           id: 7,
           name: 'Мини-юбка в клетку',
-          desc: 'Классика фембой-гардероба. Плотная ткань, потайная молния.',
-          price: 2290,
-          oldPrice: 2790,
+          desc: 'Классика жанра. Не продаётся, но вдохновляет.',
+          price: '—',
+          oldPrice: null,
           emoji: '🩳',
-          badge: 'sale',
-          badgeClass: 'sale'
+          badge: 'классика',
+          badgeClass: ''
         },
         {
           id: 8,
-          name: 'Набор резинок «Блеск»',
-          desc: '6 штук с бантиками и стразами. Для хвостиков и косичек.',
-          price: 490,
+          name: 'Резинки «Блеск»',
+          desc: 'Шесть штук с бантиками. Для хвостиков, косичек и настроения.',
+          price: '—',
           oldPrice: null,
           emoji: '✨',
-          badge: 'new',
+          badge: '',
           badgeClass: ''
         }
       ];
 
-      // ----- РЕНДЕР КАТАЛОГА -----
       const grid = document.getElementById('productsGrid');
-      let cartItems = 0;
-      const cartCountEl = document.getElementById('cartCount');
       const toast = document.getElementById('toast');
       let toastTimeout;
 
       function showToast(message) {
-        toast.textContent = message || '🎀 Добавлено в корзину';
+        toast.textContent = message || '🎀';
         toast.classList.add('show');
         clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => {
           toast.classList.remove('show');
-        }, 2000);
+        }, 2200);
       }
 
-      function formatPrice(price) {
-        return price.toLocaleString('ru-RU') + ' ₽';
-      }
+      // делаем showToast глобальной, чтобы кнопка в промо работала
+      window.showToast = showToast;
 
-      products.forEach(p => {
+      // ----- РЕНДЕР -----
+      items.forEach(p => {
         const card = document.createElement('div');
         card.className = 'product-card';
-
-        const oldPriceHtml = p.oldPrice
-          ? `<span class="old">${formatPrice(p.oldPrice)}</span>`
-          : '';
 
         const badgeHtml = p.badge
           ? `<span class="badge ${p.badgeClass}">${p.badge}</span>`
@@ -726,52 +867,56 @@
             <h3>${p.name}</h3>
             <p class="desc">${p.desc}</p>
             <div class="price-row">
-              <span class="price">${formatPrice(p.price)}${oldPriceHtml}</span>
-              <button class="add-btn" data-id="${p.id}" aria-label="Добавить в корзину">+</button>
+              <span class="price">${p.price}${p.oldPrice ? `<span class="old">${p.oldPrice}</span>` : ''}</span>
+              <button class="add-btn" data-id="${p.id}" aria-label="Узнать больше">+</button>
             </div>
           </div>
         `;
 
-        // при клике на карточку (вне кнопки) — просто показываем тост "ня"
+        // клик по карточке
         card.addEventListener('click', (e) => {
           if (e.target.closest('.add-btn')) return;
-          showToast('✨ Ня! Это Эйтин одобряет');
+          showToast(`✨ ${p.name}: Эйтин одобряет`);
         });
 
         grid.appendChild(card);
       });
 
-      // ----- КОРЗИНА (симуляция) -----
+      // ----- КНОПКА "+" (не корзина, а просто реакция) -----
+      let clickCount = 0;
+      const cartCountEl = document.getElementById('cartCount');
+
       grid.addEventListener('click', (e) => {
         const btn = e.target.closest('.add-btn');
         if (!btn) return;
         e.stopPropagation();
 
         const id = Number(btn.getAttribute('data-id'));
-        const product = products.find(p => p.id === id);
-        if (!product) return;
+        const item = items.find(p => p.id === id);
+        if (!item) return;
 
-        cartItems += 1;
-        cartCountEl.textContent = cartItems;
-        showToast(`🎀 «${product.name}» в корзине`);
+        clickCount += 1;
+        cartCountEl.textContent = clickCount;
+        showToast(`💖 «${item.name}» — это не товар, это Эйтин`);
 
-        // лёгкая анимация кнопки
         btn.textContent = '✓';
-        btn.style.background = '#b3447e';
-        btn.style.color = '#fff';
+        btn.style.background = '#ff8cc6';
+        btn.style.color = '#1a0a15';
+        btn.style.boxShadow = '0 0 20px rgba(255,130,190,0.7)';
         setTimeout(() => {
           btn.textContent = '+';
           btn.style.background = '';
           btn.style.color = '';
+          btn.style.boxShadow = '';
         }, 900);
       });
 
-      // ----- КНОПКА КОРЗИНЫ В ШАПКЕ -----
+      // ----- КОРЗИНА В ШАПКЕ -----
       document.getElementById('cartButton').addEventListener('click', () => {
-        if (cartItems === 0) {
-          showToast('🛒 Корзина пока пуста, но Эйтин верит в тебя');
+        if (clickCount === 0) {
+          showToast('🛒 Корзина пуста. Как и должно быть — мы ничего не продаём');
         } else {
-          showToast(`🛒 В корзине ${cartItems} ${pluralize(cartItems, 'товар', 'товара', 'товаров')}`);
+          showToast(`🛒 В «корзине» ${clickCount} ${pluralize(clickCount, 'экспонат', 'экспоната', 'экспонатов')}. Все — про Эйтин`);
         }
       });
 
@@ -782,23 +927,6 @@
         if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
         return many;
       }
-
-      // ----- КОПИРОВАНИЕ ПРОМОКОДА -----
-      window.copyPromo = function() {
-        const promo = 'AYTIN';
-        navigator.clipboard.writeText(promo).then(() => {
-          showToast('📋 Промокод AYTIN скопирован');
-        }).catch(() => {
-          // fallback
-          const ta = document.createElement('textarea');
-          ta.value = promo;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('📋 Промокод AYTIN скопирован');
-        });
-      };
 
       // инициализация
       cartCountEl.textContent = '0';
